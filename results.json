@@ -1,0 +1,258 @@
+[
+  {
+    "id": "UT-01",
+    "level": "Unit",
+    "scenario": "esc() escapes HTML special characters (FR-10)",
+    "status": "Pass",
+    "actual": "esc of a script tag => \"&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;\" | esc of & and apostrophe => \"Tom &amp; Jerry&#39;s\" | esc of normal text => \"plain text\"",
+    "error": ""
+  },
+  {
+    "id": "UT-02",
+    "level": "Unit",
+    "scenario": "levelText() translates level codes to Arabic labels",
+    "status": "Pass",
+    "actual": "levelText('beginner') => \"مبتدئ\" | levelText('intermediate') => \"متوسط\" | levelText('advanced') => \"متقدم\"",
+    "error": ""
+  },
+  {
+    "id": "UT-03",
+    "level": "Unit",
+    "scenario": "statusBadge() returns the right badge for each status",
+    "status": "Pass",
+    "actual": "statusBadge('pending') contains \"قيد الانتظار\" => true | statusBadge('accepted') contains \"bg-success\" => true | statusBadge('rejected') contains \"bg-danger\" => true | statusBadge('xyz') unknown status contains \"xyz\" => true | statusBadge('xyz') gray badge contains \"bg-secondary\" => true",
+    "error": ""
+  },
+  {
+    "id": "UT-04",
+    "level": "Unit",
+    "scenario": "getRating() returns the average rating with one decimal (FR-09)",
+    "status": "Pass",
+    "actual": "getRating(2) with ratings 5 and 4 => \"4.5\" | getRating(3) with rating 1 => \"1.0\"",
+    "error": ""
+  },
+  {
+    "id": "UT-05",
+    "level": "Unit",
+    "scenario": "getRating() returns 0 for a user with no reviews (negative case)",
+    "status": "Pass",
+    "actual": "getRating(99) with no reviews => 0",
+    "error": ""
+  },
+  {
+    "id": "UT-06",
+    "level": "Unit",
+    "scenario": "skillPills() limits pills and shows +N; empty list shows a dash",
+    "status": "Pass",
+    "actual": "pills with max=3 (first skill) contains \"S1\" => true | pills with max=3 (second skill) contains \"S2\" => true | pills with max=3 (third skill) contains \"S3\" => true | pills with max=3 (fourth skill hidden) does not contain \"S4\" => true | pills with max=3 (remaining counter) contains \"+2\" => true | empty list contains \"—\" => true",
+    "error": ""
+  },
+  {
+    "id": "UT-07",
+    "level": "Unit",
+    "scenario": "register() rejects empty fields and does not call the API (FR-01)",
+    "status": "Pass",
+    "actual": "message box contains \"من فضلك املأ كل الحقول\" => true | number of register API calls => 0",
+    "error": ""
+  },
+  {
+    "id": "UT-08",
+    "level": "Unit",
+    "scenario": "register() rejects a password shorter than 6 characters (FR-01)",
+    "status": "Pass",
+    "actual": "message box contains \"6 أحرف على الأقل\" => true | number of register API calls => 0",
+    "error": ""
+  },
+  {
+    "id": "UT-09",
+    "level": "Unit",
+    "scenario": "findUser() / userName() handle an unknown user id (negative case)",
+    "status": "Pass",
+    "actual": "findUser(2).name => \"Sara Ali\" | findUser(999) => null | userName(999) => \"مستخدم محذوف\"",
+    "error": ""
+  },
+  {
+    "id": "UT-10",
+    "level": "Unit",
+    "scenario": "apiRequest() throws an Error with status and server message on failure",
+    "status": "Pass",
+    "actual": "an error was thrown => true | error.status => 401 | error.message => \"البريد أو كلمة المرور غلط\"",
+    "error": ""
+  },
+  {
+    "id": "UT-11",
+    "level": "Unit",
+    "scenario": "publishPost() rejects an empty skill name or empty text and does not call the API (FR-06)",
+    "status": "Pass",
+    "actual": "message box (empty skill) contains \"اكتب اسم المهارة الأول\" => true | message box (empty text) contains \"اكتب تفاصيل البوست\" => true | number of publish API calls => 0",
+    "error": ""
+  },
+  {
+    "id": "UT-12",
+    "level": "Unit",
+    "scenario": "submitSession() rejects a past date and does not call the API (FR-08)",
+    "status": "Pass",
+    "actual": "message box contains \"مينفعش تختار تاريخ قديم\" => true | number of session API calls => 0",
+    "error": ""
+  },
+  {
+    "id": "UT-13",
+    "level": "Unit",
+    "scenario": "submitSession() rejects today with a time that has already passed (FR-08)",
+    "status": "Fail",
+    "actual": "number of session API calls => 0",
+    "error": "number of session API calls: expected 1 but got 0"
+  },
+  {
+    "id": "UT-14",
+    "level": "Unit",
+    "scenario": "submitSession() accepts tomorrow at 00:00 (an early hour on a later date is not in the past) (FR-08)",
+    "status": "Pass",
+    "actual": "message box (no past-date error) does not contain \"مينفعش تختار تاريخ قديم\" => true | number of session API calls => 1",
+    "error": ""
+  },
+  {
+    "id": "IT-01",
+    "level": "Integration",
+    "scenario": "Login with valid data stores token and opens the dashboard (FR-02)",
+    "status": "Pass",
+    "actual": "token saved in localStorage => \"tok-2\" | current user => \"Sara Ali\" | navbar user name => \"Sara Ali\" | dashboard hidden? => false | home hidden? => true | welcome message contains \"أهلاً Sara Ali\" => true",
+    "error": ""
+  },
+  {
+    "id": "IT-02",
+    "level": "Integration",
+    "scenario": "Login with a wrong password shows an error and stores no token (FR-02)",
+    "status": "Pass",
+    "actual": "message box contains \"البريد أو كلمة المرور غلط\" => true | token in localStorage => null | current user => null",
+    "error": ""
+  },
+  {
+    "id": "IT-03",
+    "level": "Integration",
+    "scenario": "Login is refused when the selected account type does not match the role (FR-03)",
+    "status": "Pass",
+    "actual": "message box contains \"نوع الحساب المختار لا يطابق\" => true | token in localStorage => null | current user => null",
+    "error": ""
+  },
+  {
+    "id": "IT-04",
+    "level": "Integration",
+    "scenario": "A guest opening a protected page is redirected to the login form (FR-04)",
+    "status": "Pass",
+    "actual": "active page => \"auth\" | auth page hidden? => false | requests page hidden? => true | login form hidden? => false | warning message contains \"سجّل دخولك الأول\" => true",
+    "error": ""
+  },
+  {
+    "id": "IT-05",
+    "level": "Integration",
+    "scenario": "Publishing a post saves it through the API and shows it in the feed (FR-06)",
+    "status": "Pass",
+    "actual": "posts stored in the backend => 2 | feed list contains \"Python basics for beginners\" => true | my skills box (addSkill checked) contains \"Python\" => true | success message contains \"تم نشر البوست\" => true",
+    "error": ""
+  },
+  {
+    "id": "IT-06",
+    "level": "Integration",
+    "scenario": "HTML typed by a user is escaped when the post is rendered (FR-10)",
+    "status": "Pass",
+    "actual": "feed list (escaped text) contains \"&lt;img src=x\" => true | feed list (raw tag) does not contain \"<img\" => true",
+    "error": ""
+  },
+  {
+    "id": "IT-07",
+    "level": "Integration",
+    "scenario": "Sending an exchange request creates a pending request, a notification and shows it in Sent (FR-07)",
+    "status": "Pass",
+    "actual": "requests stored in the backend => 1 | request status => \"pending\" | notifications created => 1 | notification receiver => 3 | sent list (receiver name) contains \"Omar Hassan\" => true | sent list (status badge) contains \"قيد الانتظار\" => true",
+    "error": ""
+  },
+  {
+    "id": "IT-08",
+    "level": "Integration",
+    "scenario": "An expired token is removed and the site loads as a guest (FR-04)",
+    "status": "Pass",
+    "actual": "stale token in localStorage => null | current user => null | guest navbar hidden? => false | bootstrap calls (1st rejected, 2nd as guest) => 2",
+    "error": ""
+  },
+  {
+    "id": "IT-09",
+    "level": "Integration",
+    "scenario": "A normal user opening the admin page is sent back to the home page (FR-05)",
+    "status": "Pass",
+    "actual": "active page => \"home\" | home page hidden? => false | admin page hidden? => true | message box contains \"الصفحة دي للأدمن بس\" => true",
+    "error": ""
+  },
+  {
+    "id": "IT-10",
+    "level": "Integration",
+    "scenario": "Admin login opens the admin page and shows the admin link (FR-02, FR-05)",
+    "status": "Pass",
+    "actual": "active page => \"admin\" | admin page hidden? => false | admin link hidden? => false | welcome message contains \"تم تسجيل الدخول كمسؤول\" => true",
+    "error": ""
+  },
+  {
+    "id": "IT-11",
+    "level": "Integration",
+    "scenario": "Admin deletes a user after confirmation and the user disappears (FR-05)",
+    "status": "Pass",
+    "actual": "users left in the backend => 2 | findUser(3) after deletion => null | admin users table does not contain \"Omar Hassan\" => true | message box contains \"تم حذف المستخدم\" => true",
+    "error": ""
+  },
+  {
+    "id": "IT-12",
+    "level": "Integration",
+    "scenario": "A user with no reviews sees \"-\" instead of a rating on the dashboard (FR-09)",
+    "status": "Pass",
+    "actual": "dashboard rating box => \"-\"",
+    "error": ""
+  },
+  {
+    "id": "IT-13",
+    "level": "Integration",
+    "scenario": "HTML typed in a name, bio or skill is escaped on the explore, members and admin pages (FR-10)",
+    "status": "Pass",
+    "actual": "explore list (raw tag) does not contain \"<img\" => true | members box (raw tag) does not contain \"<img\" => true | admin users table (raw tag) does not contain \"<img\" => true | admin users table (escaped text) contains \"&lt;img\" => true",
+    "error": ""
+  },
+  {
+    "id": "IT-14",
+    "level": "Integration",
+    "scenario": "Each side of a completed session can review once: the other side still sees the review button (FR-09)",
+    "status": "Pass",
+    "actual": "Sara before reviewing contains \"openReviewModal(1)\" => true | Sara after reviewing contains \"تم التقييم\" => true | Sara after reviewing (button gone) does not contain \"openReviewModal\" => true | Omar has not reviewed yet contains \"openReviewModal(1)\" => true",
+    "error": ""
+  },
+  {
+    "id": "IT-15",
+    "level": "Integration",
+    "scenario": "The admin page lists the requests and sessions of all users (FR-05)",
+    "status": "Pass",
+    "actual": "requests list (sender) contains \"Sara Ali\" => true | requests list (receiver) contains \"Omar Hassan\" => true | sessions list (date) contains \"2099-12-31\" => true | sessions list (status badge) contains \"مكتملة\" => true | admin requests counter => \"1\" | admin sessions counter => \"1\"",
+    "error": ""
+  },
+  {
+    "id": "ST-01",
+    "level": "System",
+    "scenario": "Full skill-exchange workflow: register, request, accept, schedule, complete, review, rating (FR-01, FR-07, FR-08, FR-09)",
+    "status": "Pass",
+    "actual": "step 1: register message contains \"تم إنشاء الحساب\" => true | step 1: dashboard hidden? => false | step 2: Ahmed teach skills => 1 | step 3: requests in backend => 1 | step 3: request status => \"pending\" | step 4: user after logout => null | step 4: request status after accept => \"accepted\" | step 5: sessions in backend => 1 | step 5: session status => \"scheduled\" | step 5: sessions page badge contains \"مجدولة\" => true | step 6: session status => \"completed\" | step 6: sessions page badge contains \"مكتملة\" => true | step 7: reviews in backend => 1 | step 7: reviewed label contains \"تم التقييم\" => true | step 7: review button gone (one review per reviewer) does not contain \"openReviewModal\" => true | step 8: Ahmed rating => \"5.0\" | step 8: dashboard rating box => \"5.0\"",
+    "error": ""
+  },
+  {
+    "id": "ST-02",
+    "level": "System",
+    "scenario": "Admin journey: wrong account type refused, admin logs in, deletes a user, the user can no longer log in (FR-02, FR-03, FR-05)",
+    "status": "Pass",
+    "actual": "step 1: role mismatch message contains \"نوع الحساب المختار لا يطابق\" => true | step 1: user after refused login => null | step 2: active page => \"admin\" | step 2: admin link hidden? => false | step 2: Omar listed contains \"Omar Hassan\" => true | step 3: users in backend => 2 | step 3: Omar removed from the table does not contain \"Omar Hassan\" => true | step 4: login of the deleted user contains \"البريد أو كلمة المرور غلط\" => true | step 4: current user => null | step 5: active page for a normal user => \"home\"",
+    "error": ""
+  },
+  {
+    "id": "ST-03",
+    "level": "System",
+    "scenario": "Guest and member journey: protected pages, login, publish an unsafe post, like it twice, logout (FR-02, FR-04, FR-06, FR-10)",
+    "status": "Pass",
+    "actual": "step 1: home shows a post to guests contains \"English\" => true | step 2: requests page as guest => \"auth\" | step 2: dashboard as guest => \"auth\" | step 3: active page after login => \"dashboard\" | step 4: post text escaped in the feed contains \"&lt;script&gt;\" => true | step 4: raw script tag does not contain \"<script>\" => true | step 5: likes after the first click => 1 | step 5: liked button style contains \"like-btn liked\" => true | step 5: likes after the second click => 0 | step 6: dashboard after logout => \"auth\" | step 6: token after logout => null",
+    "error": ""
+  }
+]

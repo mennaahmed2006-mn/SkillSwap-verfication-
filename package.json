@@ -1,0 +1,8 @@
+{
+  "name": "skillswap-tests",
+  "version": "1.0.0",
+  "description": "Verification tests for the SkillSwap front-end (index.js)",
+  "scripts": {
+    "test": "node run-all.js"
+  }
+}
